@@ -180,3 +180,41 @@ export interface DocumentCount {
   count: number
   last_uploaded?: string
 }
+
+// ─── Cost & Savings Analysis ──────────────────────────────────────────────────
+
+export interface MonthlyBill {
+  month: string           // e.g. "Jan 2026"
+  electricity_kwh: number
+  electricity_cost: number
+  gas_gj: number
+  gas_cost: number
+  water_kl: number
+  water_cost: number
+  occupancy_pct: number
+  occupied_room_nights: number
+}
+
+export type SavingsCategory = 'Electricity' | 'Gas' | 'Water' | 'Supplier' | 'Operations'
+export type SavingsDifficulty = 'Easy' | 'Medium' | 'Hard'
+
+export interface SavingsRecommendation {
+  id: string
+  category: SavingsCategory
+  headline: string
+  finding: string
+  potential_saving_aud_annual: number
+  action: string
+  priority: Priority
+  difficulty: SavingsDifficulty
+  confidence_level: number
+}
+
+export interface CostAnalysisResult {
+  hotel_id: string
+  generated_at: string
+  months: MonthlyBill[]
+  recommendations: SavingsRecommendation[]
+  total_quarterly_spend: number
+  total_potential_saving_annual: number
+}

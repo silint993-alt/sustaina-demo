@@ -8,6 +8,7 @@ const navItems = [
   { href: '/dashboard', label: 'Dashboard' },
   { href: '/documents', label: 'Documents' },
   { href: '/audit', label: 'Audit' },
+  { href: '/savings', label: 'Cost & Savings' },
   { href: '/report', label: 'ESG Report' },
   { href: '/communications', label: 'Comms Studio' },
 ]
