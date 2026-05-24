@@ -15,6 +15,17 @@ const features = [
   {
     icon: (
       <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+    ),
+    title: 'Cost & Savings Analysis',
+    description:
+      'Compare electricity, gas, and water bills month by month. Sustaina automatically flags unexpected cost spikes, identifies what is driving them, and surfaces your highest-value savings opportunities — with estimated AUD savings for each.',
+    color: 'bg-amber-50 text-amber-600',
+  },
+  {
+    icon: (
+      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
       </svg>
     ),
@@ -58,22 +69,32 @@ const steps = [
   {
     step: '1',
     title: 'Upload your documents',
-    description: 'Drag in utility bills, supplier invoices, menus, policies, and marketing materials. No new integrations needed.',
+    description: 'Drag in utility bills, supplier invoices, menus, policies, and marketing materials. No new software or integrations needed — just the documents you already have.',
+    icon: '📄',
   },
   {
     step: '2',
-    title: 'Run your sustainability audit',
-    description: "Sustaina analyses what you have, identifies risks, and tells you exactly what data you're missing.",
+    title: 'Find where you\'re losing money',
+    description: 'Sustaina compares your bills month by month, flags unexpected cost spikes, and identifies your top savings opportunities — with estimated AUD savings for each.',
+    icon: '💰',
   },
   {
     step: '3',
-    title: 'Generate your report draft',
-    description: 'A source-cited ESG report draft, structured for your framework — ready for management review and assurance discussions.',
+    title: 'Audit your sustainability risks',
+    description: 'Get a prioritised view of energy waste, water inefficiency, supplier ethics gaps, and greenwashing risks in your current communications — grounded in your own documents.',
+    icon: '🔍',
   },
   {
     step: '4',
+    title: 'Generate your ESG report draft',
+    description: 'A source-cited sustainability report draft aligned with AASB S2 and GRI standards. Every figure links back to its source. Every data gap is clearly labelled.',
+    icon: '📋',
+  },
+  {
+    step: '5',
     title: 'Communicate responsibly',
-    description: 'Draft guest-facing, supplier-facing, and staff communications with built-in greenwashing checks before anything goes public.',
+    description: 'Draft guest-facing, supplier-facing, and staff communications. Every output goes through a two-pass greenwashing review before you see it.',
+    icon: '✍️',
   },
 ]
 
@@ -132,12 +153,12 @@ export default function LandingPage() {
       {/* Features */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="text-center mb-14">
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">Three tools. One workflow.</h2>
+          <h2 className="text-3xl font-bold text-gray-900 mb-4">Four tools. One workflow.</h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Sustaina gives you everything an independent hotel needs to manage sustainability work responsibly — without needing a specialist on staff.
+            Sustaina gives you everything an independent hotel needs to cut costs, manage sustainability risks, and communicate responsibly — without needing a specialist on staff.
           </p>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {features.map((feature) => (
             <div key={feature.title} className="bg-white rounded-xl border border-gray-200 p-8">
               <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-5 ${feature.color}`}>
@@ -154,23 +175,24 @@ export default function LandingPage() {
       <section className="bg-gray-50 py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">From documents to a credible draft, in one afternoon</h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">How Sustaina works</h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Sustaina is designed so a hotel manager with no sustainability training can produce a first audit within 60 minutes of signing up.
+              Upload the documents you already have. Sustaina does the rest — finding cost savings, flagging sustainability risks, drafting your ESG report, and checking every guest communication for greenwashing.
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
             {steps.map((step, i) => (
               <div key={step.step} className="relative">
                 {i < steps.length - 1 && (
-                  <div className="hidden lg:block absolute top-6 left-[calc(50%+32px)] right-0 h-0.5 bg-brand-200 z-0" />
+                  <div className="hidden lg:block absolute top-7 left-[calc(50%+28px)] right-0 h-0.5 bg-brand-200 z-0" />
                 )}
-                <div className="relative z-10 flex flex-col items-center text-center">
-                  <div className="w-12 h-12 bg-brand-600 text-white rounded-full flex items-center justify-center text-lg font-bold mb-4">
+                <div className="relative z-10 flex flex-col items-center text-center bg-white rounded-xl p-5 border border-gray-200 h-full">
+                  <div className="text-2xl mb-3">{step.icon}</div>
+                  <div className="w-7 h-7 bg-brand-600 text-white rounded-full flex items-center justify-center text-xs font-bold mb-3">
                     {step.step}
                   </div>
-                  <h3 className="text-base font-semibold text-gray-900 mb-2">{step.title}</h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">{step.description}</p>
+                  <h3 className="text-sm font-semibold text-gray-900 mb-2">{step.title}</h3>
+                  <p className="text-xs text-gray-500 leading-relaxed">{step.description}</p>
                 </div>
               </div>
             ))}
